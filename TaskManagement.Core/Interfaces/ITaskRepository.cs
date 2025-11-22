@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace TaskManagement.Core.Interfaces
+﻿using TaskManagement.Core.Models;
+namespace TaskManagement.Core.Interfaces;
+public interface ITaskRepository
 {
-    internal class ITaskRepository
-    {
-    }
+    Task<IEnumerable<TaskItem>> GetAllAsync();
+    Task<TaskItem?> GetByIdAsync(int id);
+    Task<TaskItem> CreateAsync(TaskItem task);
+    Task<TaskItem?> UpdateAsync(TaskItem task);
+    Task<bool> DeleteAsync(int id);
+    Task<bool> ExistsAsync(int id);
 }
